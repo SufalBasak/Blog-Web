@@ -26,11 +26,27 @@
     <!-- Navbar -->
     <nav class="navbar">
         <a href="/" class="logo">InkFlow.</a>
-        <div class="nav-links">
+        <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle Navigation">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="nav-links" id="nav-links">
             <a href="/">Home</a>
             <a href="/blog">Blog</a>
             <a href="/about">About</a>
             <a href="/create">Write</a>
+
+            <!-- Mobile-only Auth Links -->
+            <div class="mobile-auth-links">
+                {% if session.get('user') %}
+                <hr style="border: 0; border-top: 1px solid var(--glass-border); width: 80%; margin: 20px 0;">
+                <a href="/profile">My Profile</a>
+                <a href="/logout">Logout</a>
+                {% else %}
+                <hr style="border: 0; border-top: 1px solid var(--glass-border); width: 80%; margin: 20px 0;">
+                <a href="/login">Login</a>
+                <a href="/signup" class="btn-primary" style="margin-top: 10px;">Sign Up</a>
+                {% endif %}
+            </div>
         </div>
         <div class="auth-buttons">
             <button class="theme-toggle" id="theme-toggle" title="Toggle Theme">

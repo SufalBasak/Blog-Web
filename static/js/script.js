@@ -90,6 +90,42 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // Mobile Navbar Toggle
+    const mobileNavToggle = document.getElementById('mobile-nav-toggle');
+    const navLinks = document.getElementById('nav-links');
+
+    if (mobileNavToggle && navLinks) {
+        console.log("Mobile Nav elements found.");
+        mobileNavToggle.addEventListener('click', (e) => {
+            console.log("Hamburger clicked!");
+            e.preventDefault();
+            e.stopPropagation();
+
+            navLinks.classList.toggle('active');
+            console.log("Nav Links Active state:", navLinks.classList.contains('active'));
+
+            const icon = mobileNavToggle.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Close menu when clicking a link
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const icon = mobileNavToggle.querySelector('i');
+                icon.classList.replace('fa-times', 'fa-bars');
+            });
+        });
+    } else {
+        console.error("Mobile Nav elements NOT found in DOM.");
+    }
+
     console.log("Blog frontend loaded successfully.");
 
 
