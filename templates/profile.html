@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile - InkFlow{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <div class="profile-card">
+        <div class="profile-header">
+            <div class="profile-info">
+                <h1>{{ session['user']['name'] }}</h1>
+                <p>{{ session['user']['email'] }}</p>
+            </div>
+            <a href="/profile/edit" class="btn-secondary">Edit Profile</a>
+        </div>
+
+        <div class="profile-meta">
+            <div class="meta-item">
+                <span class="meta-label">Member Since</span>
+                <span class="meta-value">{{ session['user']['join_date'] }}</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Blogs Published</span>
+                <span class="meta-value">{{ user_posts|length }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="profile-blogs">
+        <h2>My Stories</h2>
+        <div class="profile-blog-list">
+            {% if user_posts %}
+            {% for post in user_posts %}
+            <div class="small-blog-card">
+                {% if post.image %}
+                <img src="{{ url_for('static', filename='uploads/' + post.image) }}" alt="" class="small-blog-image">
+                {% else %}
+                <div class="small-blog-image" style="background: #252525;"></div>
+                {% endif %}
+                <div class="small-blog-content">
+                    <h3><a href="/blog/{{ post.id }}">{{ post.title }}</a></h3>
+                    <p>{{ post.date }}</p>
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <p style="color: #666;">You haven't written any stories yet. <a href="/create"
+                    style="color: var(--accent-color);">Write your first story?</a></p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

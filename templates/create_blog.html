@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Write Story - InkFlow{% endblock %}
+
+{% block content %}
+<form action="{{ url_for('edit_blog', post_id=post.id) if post else url_for('create_blog') }}" method="POST"
+    enctype="multipart/form-data">
+
+    <!-- Navbar Override / Toolbar -->
+    <!-- Ideally we'd replace the main navbar, but for now we'll just float the publish button -->
+    <div class="container" style="padding-top: 100px; display: flex; justify-content: flex-end; align-items: center;">
+        {% if post and post.image %}
+        <span style="margin-right: 20px; color: var(--accent-color); font-size: 0.9rem;">Image: {{ post.image }}</span>
+        {% endif %}
+
+        <label for="image-upload" class="image-upload-btn" title="Add Cover Image">
+            +
+        </label>
+        <input type="file" id="image-upload" name="image">
+
+        <button type="submit" class="btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">
+            {% if post %}Update{% else %}Publish{% endif %}
+        </button>
+    </div>
+
+    <div class="editor-container">
+        <!-- Title Input -->
+        <input type="text" name="title" class="editor-title" placeholder="Title"
+            value="{{ post.title if post else '' }}" required autocomplete="off">
+
+        <!-- Content Input -->
+        <textarea name="content" class="editor-content" placeholder="Tell your story..."
+            required>{{ post.content if post else '' }}</textarea>
+    </div>
+
+</form>
+
+<script>
+    // Auto-resize textarea
+    const textarea = document.querySelector('.editor-content');
+    textarea.addEventListener('input', function () {
+        this.style.height = 'auto';
+        this.style.height = (this.scrollHeight) + 'px';
+    });
+    // Trigger once on load for edit mode
+    if (textarea.value) {
+        textarea.style.height = (textarea.scrollHeight) + 'px';
+    }
+</script>
+{% endblock %}

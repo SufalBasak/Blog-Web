@@ -1,0 +1,217 @@
+/* Medium-Style Blog List */
+.blog-list {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    /* Bigger gap */
+    padding: 60px 0;
+    max-width: 720px;
+    /* Optimal reading width */
+    margin: 0 auto;
+}
+
+.blog-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    gap: 60px;
+    /* Space between text and image */
+}
+
+.blog-item:last-child {
+    border-bottom: none;
+}
+
+/* Header: Avatar + Author + Category */
+.blog-item-header {
+    display: flex;
+    align-items: center;
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+    gap: 8px;
+}
+
+.blog-author-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FF6B6B, #556270);
+    /* Placeholder gradient */
+    display: block;
+}
+
+.blog-item-author {
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+.blog-item-in {
+    color: #888;
+}
+
+.blog-item-category {
+    color: #888;
+}
+
+/* Main Content */
+.blog-item-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.blog-item-title {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    /* 24px */
+    font-weight: 800;
+    /* Extra bold */
+    margin-bottom: 8px;
+    line-height: 1.25;
+    color: var(--text-color);
+    letter-spacing: -0.5px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.blog-item-excerpt {
+    font-family: 'Merriweather', serif;
+    font-size: 1rem;
+    /* 16px */
+    color: #b3b3b3;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-weight: 400;
+}
+
+/* Footer: Date + Read Time + Actions */
+.blog-item-meta {
+    font-size: 0.85rem;
+    color: #888;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.blog-item-actions {
+    margin-left: auto;
+    display: flex;
+    gap: 15px;
+}
+
+.action-icon {
+    color: #666;
+    font-size: 1.1rem;
+    transition: color 0.2s;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.action-icon:hover {
+    color: var(--text-color);
+}
+
+.action-icon.delete:hover {
+    color: #ff4757;
+}
+
+/* Interactions: Like & Comment */
+.blog-interactions {
+    display: flex;
+    gap: 20px;
+    margin-left: 10px;
+}
+
+.interaction-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    border: none;
+    color: #888;
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.interaction-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-color);
+}
+
+.interaction-btn.like-btn:hover {
+    color: #ff4757;
+}
+
+.interaction-btn.like-btn.liked {
+    color: #ff4757;
+}
+
+.interaction-btn.like-btn.liked i {
+    font-weight: 900;
+}
+
+.interaction-btn.comment-btn:hover {
+    color: var(--accent-color);
+}
+
+.interaction-btn .count {
+    font-weight: 500;
+}
+
+/* Image */
+.blog-item-image {
+    width: 160px;
+    height: 107px;
+    /* 3:2 ratio roughly */
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 4px;
+    /* Minimal radius */
+    background: #252525;
+}
+
+.blog-item-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.blog-item:hover .blog-item-image img {
+    transform: scale(1.05);
+    /* Subtle zoom */
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .blog-item {
+        flex-direction: column-reverse;
+        /* Image on top? Medium puts it mid-content or hides. Let's stack img top for valid mobile view */
+        gap: 20px;
+    }
+
+    .blog-item-image {
+        width: 100%;
+        height: 200px;
+        margin-bottom: 10px;
+    }
+
+    .blog-item-content {
+        width: 100%;
+    }
+}
